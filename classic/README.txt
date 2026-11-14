@@ -19,4 +19,4 @@ BRAIN / OUT classic
 Логи: server-last.log, client-last.log рядом с этим файлом.
 
 Оригинальная игра (c) 2022 desertkun, лицензия MIT (LICENSE.txt).
-Сборка: GGY и Семён, https://github.com/ggy1331/brainout-revive
+Сборка: GGY и markozph, https://github.com/ggy1331/brainout-revive

@@ -2,7 +2,7 @@
 
 Версия GGY. Ветка **`classic`** репозитория https://github.com/ggy1331/brainout-revive, отходит от `master` —
 чистого оригинала desertkun (MIT, © 2022 desertkun, файл `LICENSE` не трогаем). Вторая версия игры —
-**Redux** (Семён) — живёт в ветке `revive`, её общий контекст — `CLAUDE.md` в той ветке.
+**Redux** (markozph) — живёт в ветке `revive`, её общий контекст — `CLAUDE.md` в той ветке.
 
 ## Правила работы
 
@@ -11,8 +11,9 @@
 - `.bat` / `.ps1` — только CRLF (закреплено в `.gitattributes`).
 - Перед установкой системных программ — спросить.
 - Находки и решения — в «Журнал» в конце файла.
-- Коммиты по идее Семёна или с его участием — трейлер
-  `Co-authored-by: Семён <349534636+markozph@users.noreply.github.com>`.
+- Коммиты по идее markozph или с его участием — трейлер
+  `Co-authored-by: markozph <349534636+markozph@users.noreply.github.com>`.
+- Соавтора везде (коммиты, релизы, README, журнал) подписываем только как `markozph`, без имени — его просьба.
 
 ## Релизы Classic
 
