@@ -1,5 +1,0 @@
-animation = base:animations/weapon-aac.json
-class = content.Animation
-id = anim-aac
-states = []
-timeScale = 1

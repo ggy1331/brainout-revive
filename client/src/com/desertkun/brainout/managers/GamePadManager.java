@@ -355,12 +355,6 @@ public class GamePadManager implements ControllerListener
 
                 return true;
             }
-            case run:
-            {
-                sendEvent(GameControllerEvent.obtain(GameControllerEvent.Action.beginRun));
-
-                return true;
-            }
             case crouch:
             {
                 sendEvent(GameControllerEvent.obtain(GameControllerEvent.Action.beginSit));
@@ -439,12 +433,6 @@ public class GamePadManager implements ControllerListener
             {
                 aimLock = false;
                 dirty = 0.2f;
-
-                return true;
-            }
-            case run:
-            {
-                sendEvent(GameControllerEvent.obtain(GameControllerEvent.Action.endRun));
 
                 return true;
             }

@@ -1,5 +1,0 @@
-animation = base:animations/weapon-peacemaker.json
-class = content.Animation
-id = anim-peacemaker
-states = []
-timeScale = 1

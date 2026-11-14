@@ -1,5 +1,0 @@
-animation = base:animations/weapon-tanto.json
-class = content.Animation
-id = anim-tanto
-states = []
-timeScale = 1

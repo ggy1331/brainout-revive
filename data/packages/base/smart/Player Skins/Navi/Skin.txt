@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = navi
-id = skin-player-navi
-name = ITEM_PLAYER_SKIN_NAVI

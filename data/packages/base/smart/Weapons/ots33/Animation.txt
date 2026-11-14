@@ -1,5 +1,0 @@
-animation = base:animations/weapon-ots33.json
-class = content.Animation
-id = anim-ots33
-states = []
-timeScale = 1

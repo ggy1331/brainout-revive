@@ -1,5 +1,0 @@
-animation = base:animations/weapon-spr220.json
-class = content.Animation
-id = anim-spr220
-states = []
-timeScale = 1

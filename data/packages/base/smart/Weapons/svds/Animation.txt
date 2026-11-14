@@ -1,5 +1,0 @@
-animation = base:animations/weapon-svds.json
-class = content.Animation
-id = anim-svds
-states = []
-timeScale = 1

@@ -1,5 +1,0 @@
-animation = base:animations/weapon-acr.json
-class = content.Animation
-id = anim-acr
-states = []
-timeScale = 1

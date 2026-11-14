@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = marauder
-id = skin-player-marauder
-name = ITEM_PLAYER_SKIN_MARAUDER

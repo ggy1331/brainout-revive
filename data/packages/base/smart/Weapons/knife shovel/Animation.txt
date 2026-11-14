@@ -1,5 +1,0 @@
-animation = base:animations/weapon-shovel.json
-class = content.Animation
-id = anim-shovel
-states = []
-timeScale = 1

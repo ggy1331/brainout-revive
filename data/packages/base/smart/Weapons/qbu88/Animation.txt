@@ -1,5 +1,0 @@
-animation = base:animations/weapon-qbu88.json
-class = content.Animation
-id = anim-qbu88
-states = []
-timeScale = 1

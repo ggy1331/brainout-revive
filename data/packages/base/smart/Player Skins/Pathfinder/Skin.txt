@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = pathfinder
-id = skin-player-pathfinder
-name = ITEM_PLAYER_SKIN_PATHFINDER

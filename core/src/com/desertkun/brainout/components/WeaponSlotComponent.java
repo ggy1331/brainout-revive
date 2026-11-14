@@ -77,7 +77,6 @@ public abstract class WeaponSlotComponent extends Component
     private UpgradableProperty fireRate, fireRateB2;
     private UpgradableProperty clipSize;
     private UpgradableProperty magazinesCount;
-    private UpgradableProperty wearResistance;
     private UpgradableProperty speedCoef;
     private UpgradableProperty shootModes;
     private UpgradableProperty addMagazineRoundTime;
@@ -209,11 +208,6 @@ public abstract class WeaponSlotComponent extends Component
         magazinesCount = new UpgradableProperty(weaponProperties.property(Constants.Properties.NUMBER_OF_MAGAZINES), upgrades);
         addMagazineRoundTime = new UpgradableProperty(weaponProperties.property(Constants.Properties.MAG_ADD_ROUND_TIME), upgrades);
 
-        UpgradableProperty resistance = weaponProperties.property(Constants.Properties.WEAR_RESISTANCE);
-        if (data.getComponent(WeaponDurabilityComponentData.class) != null && resistance != null)
-        {
-            wearResistance = new UpgradableProperty(resistance, upgrades);
-        }
 
         source.init(this);
     }
@@ -1085,50 +1079,41 @@ public abstract class WeaponSlotComponent extends Component
                 onBeforeLaunch();
             }
 
-            if (applyWear())
+            if (weaponProperties.hasChambering())
             {
-                if (weaponProperties.hasChambering())
-                {
-                    bullets = Math.max(bullets, getChambered());
-                    setChambered(0, -1);
-                }
-                else
-                {
-                    setRounds(getRounds() - bullets, getRoundsQuality());
-                }
-
-                WeaponAnimationComponentData wac = data.getComponent(WeaponAnimationComponentData.class);
-
-                if (wac != null)
-                {
-                    launch(wac.getLaunchPointData(), bullets);
-                    setState(State.launched);
-                }
-
-                if (weaponProperties.hasChambering() && getRounds() > 0 && !isReloading())
-                {
-                    if (weaponProperties.isPullRequired())
-                    {
-                        setState(State.fetchWait);
-                    }
-                    else
-                    {
-                        int take = Math.min(getRounds(), weaponProperties.getChambers());
-                        setRounds(getRounds() - take, getRoundsQuality());
-                        setChambered(take, getChamberedQuality());
-                    }
-                }
-
-                return true;
+                bullets = Math.max(bullets, getChambered());
+                setChambered(0, -1);
             }
             else
             {
-                stuck();
-
-                setState(State.stuckIdle);
-
-                return false;
+                setRounds(getRounds() - bullets, getRoundsQuality());
             }
+
+            WeaponAnimationComponentData wac = data.getComponent(WeaponAnimationComponentData.class);
+
+            if (wac != null)
+            {
+                launch(wac.getLaunchPointData(), bullets);
+                setState(State.launched);
+            }
+
+            if (weaponProperties.hasChambering() && getRounds() > 0 && !isReloading())
+            {
+                if (weaponProperties.isPullRequired())
+                {
+                    setState(State.fetchWait);
+                }
+                else
+                {
+                    int take = Math.min(getRounds(), weaponProperties.getChambers());
+                    setRounds(getRounds() - take, getRoundsQuality());
+                    setChambered(take, getChamberedQuality());
+                }
+            }
+
+            return true;
+        
+
 
         }
         else
@@ -1400,36 +1385,6 @@ public abstract class WeaponSlotComponent extends Component
         return angleOffset;
     }
 
-    private boolean applyWear()
-    {
-        if (launchesToStuck < 0)
-        {
-            // not initialized yet (server decides), so wait
-            return true;
-        }
-
-        WeaponDurabilityComponentData wdcd = data.getComponent(WeaponDurabilityComponentData.class);
-
-        if (wdcd != null)
-        {
-            if (wearResistance != null && wearResistance.asFloat() != 0)
-            {
-                float wear = 1.0f / wearResistance.asFloat();
-                wdcd.decreaseDurability(wear);
-
-                if (launchesToStuck > 0)
-                {
-                    launchesToStuck--;
-                    return true;
-                } else
-                {
-                    return false;
-                }
-            }
-        }
-
-        return true;
-    }
 
     private boolean testMisfire(int random)
     {

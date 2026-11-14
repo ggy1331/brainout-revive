@@ -1,5 +1,0 @@
-animation = base:animations/weapon-ax.json
-class = content.Animation
-id = anim-ax
-states = []
-timeScale = 1

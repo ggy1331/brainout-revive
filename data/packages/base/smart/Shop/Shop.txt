@@ -13,7 +13,6 @@ slots = [
         @if = "$primary != disabled"
         @then = slot-primary
     }
-    slot-mask
     {
         @if = "$secondary != disabled"
         @then = slot-secondary

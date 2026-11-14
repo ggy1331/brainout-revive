@@ -1,5 +1,0 @@
-animation = base:animations/weapon-kac.json
-class = content.Animation
-id = anim-kac
-states = []
-timeScale = 1

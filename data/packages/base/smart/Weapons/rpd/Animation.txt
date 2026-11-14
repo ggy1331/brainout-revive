@@ -1,5 +1,0 @@
-animation = base:animations/weapon-rpd.json
-class = content.Animation
-id = anim-rpd
-states = []
-timeScale = 1

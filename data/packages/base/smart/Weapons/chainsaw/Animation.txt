@@ -1,5 +1,0 @@
-animation = base:animations/weapon-chainsaw.json
-class = content.Animation
-id = anim-chainsaw
-states = []
-timeScale = 1

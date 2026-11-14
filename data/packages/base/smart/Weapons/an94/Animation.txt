@@ -1,5 +1,0 @@
-animation = base:animations/weapon-an94.json
-class = content.Animation
-id = anim-an94
-states = []
-timeScale = 1

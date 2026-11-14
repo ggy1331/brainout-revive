@@ -1,5 +1,0 @@
-animation = base:animations/weapon-vssm.json
-class = content.Animation
-id = anim-vssm
-states = []
-timeScale = 1

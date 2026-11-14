@@ -1,5 +1,0 @@
-animation = base:animations/weapon-keltec.json
-class = content.Animation
-id = anim-keltec
-states = []
-timeScale = 1

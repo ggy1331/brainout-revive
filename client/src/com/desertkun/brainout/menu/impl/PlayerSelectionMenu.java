@@ -23,7 +23,6 @@ import com.desertkun.brainout.common.enums.NotifyReason;
 import com.desertkun.brainout.common.enums.data.ContentND;
 import com.desertkun.brainout.common.enums.data.NotifyData;
 import com.desertkun.brainout.common.msg.client.*;
-import com.desertkun.brainout.components.DurabilityComponent;
 import com.desertkun.brainout.components.ShowPurchaseProgressComponent;
 import com.desertkun.brainout.content.*;
 import com.desertkun.brainout.content.components.*;
@@ -81,8 +80,6 @@ public class PlayerSelectionMenu extends Menu implements EventReceiver
     }
 
     protected UserPanel userPanel;
-    private Content repaired;
-    private Tabs.Tab trophiesTab;
     private UserPanelMode userPanelMode;
 
     private Table customContent;
@@ -910,117 +907,8 @@ public class PlayerSelectionMenu extends Menu implements EventReceiver
             }
         });
 
-        if (!slot.hasTags())
-        {
-            mainContent.add().width(77);
-        }
-        else
-        {
-            Table tagsTable = new Table();
-
-            ButtonGroup<Button> tags = new ButtonGroup<>();
-
-            tags.setMinCheckCount(1);
-            tags.setMaxCheckCount(1);
-
-            {
-                TextButton all = new TextButton(L.get("SLOT_TAG_ALL"), BrainOutClient.Skin, "button-checkable");
-                tags.add(all);
-                tagsTable.add(all).size(77, 32).row();
-
-                if (selectedTag.get(slot) == null)
-                {
-                    all.setChecked(true);
-                }
-
-                all.addListener(new ClickOverListener()
-                {
-                    @Override
-                    public void clicked(InputEvent event, float x, float y)
-                    {
-                        Menu.playSound(MenuSound.select);
-
-                        selectedTag.remove(slot);
-                        refreshCurrentSlotCategories(tabs);
-
-                        sendSelectTag(slot, null);
-                    }
-                });
-            }
-
-            {
-                Button favorites = new Button(BrainOutClient.Skin, "button-checkable");
-
-                Image icon = new Image(BrainOutClient.Skin, "icon-favorite-on");
-                icon.setScaling(Scaling.none);
-                favorites.add(icon);
-
-                tags.add(favorites);
-                tagsTable.add(favorites).size(77, 32).row();
-
-                if (Constants.Other.FAVORITES_TAG.equals(selectedTag.get(slot)))
-                {
-                    favorites.setChecked(true);
-                }
-
-                favorites.addListener(new ClickOverListener()
-                {
-                    @Override
-                    public void clicked(InputEvent event, float x, float y)
-                    {
-                        Menu.playSound(MenuSound.select);
-
-                        selectedTag.put(slot, Constants.Other.FAVORITES_TAG);
-                        refreshCurrentSlotCategories(tabs);
-
-                        sendSelectFavorites(slot);
-                    }
-                });
-
-                Tooltip.RegisterToolTip(favorites, L.get("MENU_FAVORITES"), this);
-            }
-
-            Preset preset = BrainOutClient.ClientController.getPreset();
-
-            for (final Slot.Tag tag : slot.getTags())
-            {
-                if (preset != null && !preset.isTagAllowed(slot, tag.getId()))
-                    continue;
-
-                Button tagButton = new Button(BrainOutClient.Skin, "button-checkable");
-
-                Image icon = new Image(BrainOutClient.Skin, "icon-tag-" + tag.getId());
-                icon.setScaling(Scaling.none);
-                tagButton.add(icon);
-
-                tags.add(tagButton);
-                tagsTable.add(tagButton).size(77, 32).padTop(2).row();
-
-                tagButton.addListener(new ClickOverListener()
-                {
-                    @Override
-                    public void clicked(InputEvent event, float x, float y)
-                    {
-                        Menu.playSound(MenuSound.select);
-                        selectedTag.put(slot, tag.getId());
-
-                        sendSelectTag(slot, tag);
-                        refreshCurrentSlotCategories(tabs);
-                    }
-                });
-
-                Tooltip.RegisterToolTip(tagButton, tag.getTitle().get(), this);
-
-                String selectedTag_ = selectedTag.get(slot);
-
-                if (selectedTag_ != null && selectedTag_.equals(tag.getId()))
-                {
-                    tagButton.setChecked(true);
-                }
-            }
-
-            mainContent.add(tagsTable).width(77);
-        }
+        // classic: no tag / favorite filters
+        mainContent.add().width(77);
 
         mainContent.add(tabs).expandX().fillX().row();
 
@@ -1079,105 +967,6 @@ public class PlayerSelectionMenu extends Menu implements EventReceiver
             tabs.selectTab(selected);
         }
 
-        if (isExchangeSlot(slot))
-        {
-            Table newContainer = new Table();
-            newContainer.setBackground(new NinePatchDrawable(BrainOutClient.getNinePatch("form-gray")));
-
-            UserProfile userProfile = BrainOutClient.ClientController.getUserProfile();
-
-            if (userProfile != null
-                    && userProfile.getStats().get(Constants.User.NUCLEAR_MATERIAL, 0.0f)
-                        < Constants.DailyReward.MAX_DAILY_CONTAINERS)
-            {
-                if (userProfile.getItems().get(Constants.User.DAILY_CONTAINER, 0) >= 1)
-                {
-                    Label takeIt = new Label(L.get("DAILY_CONTAINER_NEEDS_OPEN"), BrainOutClient.Skin, "title-yellow");
-                    newContainer.add(takeIt).pad(4);
-                }
-                else
-                {
-                    long now = System.currentTimeMillis() / 1000L;
-
-                    if (now >= userProfile.getLastDailyClaim())
-                    {
-                        Label takeIt = new Label(L.get("DAILY_CONTAINER_AVAILABLE"), BrainOutClient.Skin, "title-yellow");
-
-                        newContainer.add(takeIt);
-                    }
-                    else
-                    {
-                        Label available = new Label(
-                                L.get("DAILY_CONTAINER_APPEAR_IN"), BrainOutClient.Skin, "title-yellow");
-
-                        newContainer.add(available).padRight(4);
-
-                        Label timer = new Label("", BrainOutClient.Skin, "title-small");
-
-                        timer.addAction(Actions.forever(Actions.sequence(
-                                Actions.run(() ->
-                                {
-                                    long now1 = System.currentTimeMillis() / 1000L;
-                                    long time = Math.max(userProfile.getLastDailyClaim() - now1, 0);
-
-                                    timer.setText(DurationUtils.GetDurationString((int)time));
-                                }),
-                                Actions.delay(1)
-                        )));
-
-                        newContainer.add(timer);
-                    }
-                }
-            }
-
-            mainContent.add();
-            mainContent.add(newContainer).expandX().fillX().row();
-        }
-        else
-        {
-            trophiesTab = tabs.addTabIcon("icon-trophies").size(32, 32);
-            trophiesTab.getTabCell().expandX().right();
-
-            trophiesTab.addListener(new Tabs.TabSelectedListener()
-            {
-                @Override
-                public boolean selected()
-                {
-                    //Analytics.EventDesign(1, "ui", "select-trophies-tab");
-
-                    selectedSlot = null;
-                    setTechUserPanel();
-
-                    return false;
-                }
-            });
-
-            MenuBadge.apply(trophiesTab.getTabButton(), new WithBadge()
-            {
-                @Override
-                public boolean hasBadge(UserProfile profile, Involve involve)
-                {
-                    for (ObjectMap.Entry<Integer, Trophy> entry :
-                            BrainOutClient.ClientController.getUserProfile().getTrophies())
-                    {
-                        if (entry.value.hasBadge(profile, involve))
-                        {
-                            return true;
-                        }
-                    }
-
-                    return false;
-                }
-
-                @Override
-                public String getBadgeId()
-                {
-                    return null;
-                }
-            });
-
-            renderTrophies();
-        }
     }
 
     private void sendSelectTag(Slot slot, Slot.Tag tag)
@@ -1230,168 +1019,6 @@ public class PlayerSelectionMenu extends Menu implements EventReceiver
         }
     }
 
-    private void renderTrophies()
-    {
-        if (trophiesTab == null)
-            return;
-
-        trophiesTab.clearChildren();
-
-        Table content = new Table();
-        Table items = new Table();
-
-        UserProfile profile = BrainOutClient.ClientController.getUserProfile();
-
-        if (profile != null)
-        {
-            for (int i = 0; i < UserProfile.MAX_TROPHIES; i++)
-            {
-                Trophy trophy = profile.getTrophy(i);
-
-                Table slotItemContainer = new Table();
-                slotItemContainer.align(Align.bottom);
-
-                final TextButton button = new TextButton("", BrainOutClient.Skin, "button-default");
-                button.setFillParent(true);
-
-                Image bg = new Image(BrainOutClient.getRegion("icon-trophy-bg"));
-                bg.setScaling(Scaling.none);
-                bg.setFillParent(true);
-                button.addActor(bg);
-
-                slotItemContainer.addActor(button);
-
-                if (trophy != null && trophy.getInfo() != null && trophy.getInfo().instrument != null)
-                {
-                    InstrumentIcon icon = new InstrumentIcon(trophy.getInfo(), 1.0f, true);
-                    icon.init();
-
-                    activeIcons.add(icon);
-
-                    icon.setTouchable(Touchable.disabled);
-                    icon.setFillParent(true);
-
-                    slotItemContainer.addActor(icon);
-
-                    com.desertkun.brainout.menu.ui.Tooltip.RegisterToolTip(button, () ->
-                    {
-                        Table tooltip = new com.desertkun.brainout.menu.ui.Tooltip.TooltipTable();
-
-                        Table tooltipContent = new Table();
-                        tooltipContent.setBackground(new NinePatchDrawable(BrainOutClient.getNinePatch("form-default")));
-
-                        Levels levels = BrainOutClient.ClientController.getLevels(
-                                Constants.User.LEVEL
-                        );
-                        Levels.Level level = levels.getLevel(trophy.getOwnerLevel());
-
-                        Image levelIcon = new Image(BrainOutClient.getRegion(level.icon));
-                        levelIcon.setScaling(Scaling.none);
-
-                        tooltipContent.add(levelIcon).size(40).pad(4).row();
-
-                        tooltipContent.add(new Label(L.get("MENU_TROPHY_OF_PLAYER"),
-                                BrainOutClient.Skin, "title-small")).row();
-
-                        tooltipContent.add(new Label(trophy.getOwnerName(),
-                                BrainOutClient.Skin, "title-yellow")).row();
-
-                        tooltipContent.add(new Label(L.get("MENU_TROPHY_PRESS"),
-                                BrainOutClient.Skin, "title-gray")).row();
-
-                        Label title = new Label(trophy.getInfo().skin.getTitle().get(),
-                                BrainOutClient.Skin, "title-level");
-                        title.setAlignment(Align.center);
-                        title.setWrap(true);
-
-                        tooltip.add(new BorderActor(title, 500, "form-gray")).expandX().fillX().row();
-                        tooltip.add(tooltipContent).expand().fill().row();
-
-                        tooltip.setSize(544, 240);
-
-                        return tooltip;
-
-                    }, this);
-
-                    button.addListener(new ClickOverListener()
-                    {
-                        @Override
-                        public void clicked(InputEvent event, float x, float y)
-                        {
-                            Menu.playSound(MenuSound.select);
-
-                            //Analytics.EventDesign(1, "ui", "disassemble-trophy-popup");
-
-                            pushMenu(new ConfirmationPopup()
-                            {
-                                @Override
-                                public String getTitle()
-                                {
-                                    return L.get("MENU_TROPHY_DISASSEMBLE_TITLE");
-                                }
-
-                                @Override
-                                protected void initContent(Table data)
-                                {
-                                    data.add(new RichLabel(
-                                            L.get("MENU_TROPHY_TO_DISASSEMBLE",
-                                                    trophy.getInfo().skin.getTitle().get(),
-                                                    String.valueOf(trophy.getXp())),
-                                            BrainOutClient.Skin, "title-small")).pad(32).row();
-                                }
-
-                                @Override
-                                public String buttonNo()
-                                {
-                                    return L.get("MENU_CANCEL");
-                                }
-
-                                @Override
-                                public String buttonYes()
-                                {
-                                    return L.get("MENU_OK");
-                                }
-
-                                @Override
-                                public void yes()
-                                {
-                                    //Analytics.EventDesign(trophy.getXp(), "ui", "disassemble-trophy");
-
-                                    Menu.playSound(MenuSound.repair);
-
-                                    BrainOutClient.ClientController.sendTCP(
-                                            new DisassembleTrophyMsg(trophy.getIndex())
-                                    );
-                                }
-                            });
-                        }
-                    });
-
-                    MenuBadge.apply(button, trophy, MenuBadge.Mode.hover);
-                }
-
-                items.add(slotItemContainer).size(204, 64).pad(2);
-
-                if (i % 3 == 2)
-                {
-                    items.row();
-                }
-            }
-        }
-
-        ScrollPane scrollPane = new ScrollPane(items, BrainOutClient.Skin, "scroll-default");
-        scrollPane.setFadeScrollBars(false);
-        content.add(scrollPane).padTop(8).padBottom(8).expandX().fillX().row();
-
-        {
-            Label b = new Label(L.get("MENU_TROPHIES_DESC"), BrainOutClient.Skin, "title-small");
-            b.setWrap(true);
-            b.setAlignment(Align.center);
-            content.add(b).padTop(8).padBottom(8).expandX().fillX().center().row();
-        }
-
-        trophiesTab.add(content).maxHeight(360).expandX().fillX().row();
-    }
 
     private void renderSlotCategory(Tabs.Tab tab, final Slot.Category category, Slot slot)
     {
@@ -1709,52 +1336,6 @@ public class PlayerSelectionMenu extends Menu implements EventReceiver
                         }
                     }
 
-                    Instrument instrument = islot.getInstrument();
-
-                    if (instrument != null)
-                    {
-                        if (BrainOut.R.instanceOf(Weapon.class, instrument))
-                        {
-                            Weapon weapon = ((Weapon) instrument);
-
-                            if (weapon.getSkills().size > 0)
-                            {
-                                String stat = weapon.getSkillStat();
-
-                                int skillLevel = BrainOutClient.ClientController.getUserProfile().getInt(stat, 0);
-
-                                SkillsButton skillButton = new SkillsButton(skillLevel,
-                                        weapon, islot.getTitle().get(), this);
-
-                                corners.setCorner(CornerButtons.Corner.topRight, skillButton, 24, 24);
-                            }
-                        }
-
-                        DurabilityComponent wdc = instrument.getComponentFrom(DurabilityComponent.class);
-
-                        if (wdc != null)
-                        {
-                            float durability = wdc.getDurability(BrainOutClient.ClientController.getUserProfile());
-
-                            if (wdc.isEnoughtToFix(durability))
-                            {
-                                GearsButton fixButton = new GearsButton(instrument, islot.getTitle().get(), this);
-
-                                corners.setCorner(CornerButtons.Corner.bottomRight, fixButton, 24, 24);
-
-                                if (repaired == instrument)
-                                {
-                                    repaired = null;
-
-                                    fixButton.setColor(1, 1, 1, 0);
-                                    fixButton.addAction(Actions.sequence(
-                                            Actions.delay(0.25f),
-                                            Actions.color(Color.WHITE)
-                                    ));
-                                }
-                            }
-                        }
-                    }
                 }
 
                 if (item.hasItem(userProfile) && !(item instanceof StoreSlotItem))
@@ -2634,8 +2215,6 @@ public class PlayerSelectionMenu extends Menu implements EventReceiver
     {
         userPanel.refresh();
 
-        renderTrophies();
-
         if (selectedSlot != null)
         {
             renderSlot(selectedSlot);
@@ -2800,29 +2379,8 @@ public class PlayerSelectionMenu extends Menu implements EventReceiver
                 gotOwnable(ownableContent);
             }
         }
-        else if (event.notifyAward == NotifyAward.ownable &&
-                event.method == NotifyMethod.fix &&
-                event.reason == NotifyReason.contentRepaired)
-        {
-            NotifyData notifyData = event.data;
-
-            if (notifyData instanceof ContentND)
-            {
-                ContentND contentND = ((ContentND) notifyData);
-
-                Content content = BrainOut.ContentMgr.get(contentND.id);
-
-                repairedContent(content);
-            }
-        }
     }
 
-    private void repairedContent(Content content)
-    {
-        playSound(MenuSound.repair);
-        repaired = content;
-        refreshSlotInfo();
-    }
 
     private void gotOwnable(OwnableContent ownableContent)
     {

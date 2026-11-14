@@ -1,5 +1,0 @@
-animation = base:animations/weapon-colt.json
-class = content.Animation
-id = anim-colt
-states = []
-timeScale = 1

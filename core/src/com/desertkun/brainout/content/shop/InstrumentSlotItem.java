@@ -16,7 +16,6 @@ import com.desertkun.brainout.content.instrument.Instrument;
 import com.desertkun.brainout.content.upgrades.Upgrade;
 import com.desertkun.brainout.content.upgrades.UpgradeChain;
 import com.desertkun.brainout.data.active.PlayerData;
-import com.desertkun.brainout.data.components.DurabilityComponentData;
 import com.desertkun.brainout.data.instrument.InstrumentData;
 import com.desertkun.brainout.data.instrument.InstrumentInfo;
 import com.desertkun.brainout.data.interfaces.WithBadge;
@@ -115,17 +114,6 @@ public class InstrumentSlotItem extends ConsumableSlotItem implements WithBadge
 
             InstrumentData instrumentData = instrumentContent.getData(playerData.getDimension());
 
-            DurabilityComponentData dcd = instrumentData.getComponentWithSubclass(DurabilityComponentData.class);
-
-            if (dcd != null)
-            {
-                if (profile != null)
-                {
-                    float d = profile.getStats().get(instrumentContent.getDurabilityStat(),
-                            dcd.getDurability());
-                    dcd.setDurability(d);
-                }
-            }
 
             instrumentData.setSkin(info.skin);
 

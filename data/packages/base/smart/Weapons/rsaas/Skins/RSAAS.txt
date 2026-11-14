@@ -1,5 +1,0 @@
-class = content.instrument.InstrumentSkin
-data = weapon-default
-id = skin-weapon-rsaas-default
-name = ITEM_WEAP_RSAAS
-slot = sl-pri-rsaas

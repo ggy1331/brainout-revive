@@ -1,5 +1,0 @@
-animation = base:animations/weapon-rsh12.json
-class = content.Animation
-id = anim-rsh12
-states = []
-timeScale = 1

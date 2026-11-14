@@ -1,5 +1,0 @@
-animation = base:animations/weapon-car15.json
-class = content.Animation
-id = anim-car15
-states = []
-timeScale = 1

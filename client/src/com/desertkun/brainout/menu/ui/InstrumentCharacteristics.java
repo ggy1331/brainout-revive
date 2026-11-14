@@ -11,7 +11,6 @@ import com.badlogic.gdx.utils.Scaling;
 import com.desertkun.brainout.BrainOutClient;
 import com.desertkun.brainout.Constants;
 import com.desertkun.brainout.L;
-import com.desertkun.brainout.components.DurabilityComponent;
 import com.desertkun.brainout.content.bullet.Bullet;
 import com.desertkun.brainout.content.components.IconComponent;
 import com.desertkun.brainout.content.components.ItemComponent;
@@ -316,24 +315,6 @@ public class InstrumentCharacteristics extends CharacteristicsPanel
 
         }
 
-        if (!BrainOutClient.ClientController.isFreePlay())
-        {
-            DurabilityComponent dc = info.instrument.getComponentFrom(DurabilityComponent.class);
-
-            if (dc != null)
-            {
-                add("char-wear-resistance", "CHAR_WEAR_RESISTANCE",
-                        () -> getProperty(info, Constants.Properties.WEAR_RESISTANCE),
-                        new CharacteristicsPanel.SimpleIconView("CHAR_SUFFIX_ROUNDS", "char-durability"));
-            }
-
-            if (dc != null)
-            {
-                add("char-durability", "CHAR_DURABILITY",
-                        () -> (float)Math.ceil(dc.getDurability(BrainOutClient.ClientController.getUserProfile())),
-                        new CharacteristicsPanel.NofNView(dc.getDurability()));
-            }
-        }
 
         if (quality != -1)
         {

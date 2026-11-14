@@ -1,5 +1,0 @@
-animation = base:animations/weapon-gilboa-snake.json
-class = content.Animation
-id = anim-gilboa-snake
-states = []
-timeScale = 1

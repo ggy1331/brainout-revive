@@ -1,5 +1,0 @@
-animation = base:animations/weapon-water.json
-class = content.Animation
-id = anim-water
-states = []
-timeScale = 1

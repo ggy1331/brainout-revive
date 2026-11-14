@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = trooper
-id = skin-player-trooper
-name = ITEM_PLAYER_SKIN_TROOPER

@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = fbr
-id = skin-player-fbr
-name = ITEM_PLAYER_SKIN_FBR

@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = pumpkin
-id = skin-player-pumpkin
-name = ITEM_PLAYER_SKIN_PUMPKIN

@@ -1,5 +1,0 @@
-animation = base:animations/weapon-katana.json
-class = content.Animation
-id = anim-katana
-states = []
-timeScale = 1

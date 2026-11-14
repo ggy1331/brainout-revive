@@ -1,5 +1,0 @@
-animation = base:animations/weapon-lolipop.json
-class = content.Animation
-id = anim-lolipop
-states = []
-timeScale = 1

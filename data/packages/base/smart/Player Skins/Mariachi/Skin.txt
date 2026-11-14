@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = mariachi
-id = skin-player-mariachi
-name = ITEM_PLAYER_SKIN_MARIACHI

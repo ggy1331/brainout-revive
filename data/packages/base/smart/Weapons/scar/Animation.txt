@@ -1,5 +1,0 @@
-animation = base:animations/weapon-scar.json
-class = content.Animation
-id = anim-scar
-states = []
-timeScale = 1

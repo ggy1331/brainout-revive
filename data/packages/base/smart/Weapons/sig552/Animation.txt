@@ -1,5 +1,0 @@
-animation = base:animations/weapon-sig552.json
-class = content.Animation
-id = anim-sig552
-states = []
-timeScale = 1

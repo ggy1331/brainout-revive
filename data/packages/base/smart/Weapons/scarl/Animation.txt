@@ -1,5 +1,0 @@
-animation = base:animations/weapon-scarl.json
-class = content.Animation
-id = anim-scarl
-states = []
-timeScale = 1

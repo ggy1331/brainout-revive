@@ -559,11 +559,6 @@ public class Client extends ReflectionReceiver implements ActiveData.ComponentWr
                 addScore(amount, true);
                 break;
             }
-            case techScore:
-            {
-                addStat(Constants.User.TECH_SCORE, amount);
-                break;
-            }
         }
     }
 

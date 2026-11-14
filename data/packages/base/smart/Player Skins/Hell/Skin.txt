@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = hell
-id = skin-player-hell
-name = ITEM_PLAYER_SKIN_HELL

@@ -1,5 +1,0 @@
-animation = base:animations/weapon-baltiets.json
-class = content.Animation
-id = anim-baltiets
-states = []
-timeScale = 1

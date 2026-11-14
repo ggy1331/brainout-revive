@@ -1,5 +1,0 @@
-animation = base:animations/weapon-hecate.json
-class = content.Animation
-id = anim-hecate
-states = []
-timeScale = 1

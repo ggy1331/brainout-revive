@@ -1,5 +1,0 @@
-animation = base:animations/weapon-lr300.json
-class = content.Animation
-id = anim-lr300
-states = []
-timeScale = 1

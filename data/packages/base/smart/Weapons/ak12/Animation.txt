@@ -1,5 +1,0 @@
-animation = base:animations/weapon-ak12.json
-class = content.Animation
-id = anim-ak12
-states = []
-timeScale = 1

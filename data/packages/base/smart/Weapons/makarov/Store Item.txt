@@ -8,11 +8,7 @@ components = [
 ]
 instrument = {
     id = weapon-makarov
-    skins = skin-weapon-makarov-default, skin-weapon-makarov-gold, skin-weapon-makarov-modern, skin-weapon-makarov-watermelon
-    upgrades = {
-        extra-mag = upgrade-common-extra-mag
-        clip = upgrade-makarov-clip-extended
-    }
+    skin = skin-weapon-makarov-default
 }
 items = [
     {

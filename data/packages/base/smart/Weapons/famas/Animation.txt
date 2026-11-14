@@ -1,5 +1,0 @@
-animation = base:animations/weapon-famas.json
-class = content.Animation
-id = anim-famas
-states = []
-timeScale = 1

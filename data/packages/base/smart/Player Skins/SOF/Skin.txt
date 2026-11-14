@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = sof
-id = skin-player-sof
-name = ITEM_PLAYER_SKIN_SOF

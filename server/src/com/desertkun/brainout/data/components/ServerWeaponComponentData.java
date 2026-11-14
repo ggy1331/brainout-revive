@@ -13,7 +13,6 @@ import com.desertkun.brainout.common.msg.server.InstrumentEffectMsg;
 import com.desertkun.brainout.common.msg.server.WeaponInfoMsg;
 import com.desertkun.brainout.components.PlayerOwnerComponent;
 import com.desertkun.brainout.components.ServerBotWeaponComponent;
-import com.desertkun.brainout.components.WeaponDurabilityComponent;
 import com.desertkun.brainout.components.WeaponSlotComponent;
 import com.desertkun.brainout.content.bullet.Bullet;
 import com.desertkun.brainout.content.components.ServerWeaponComponent;
@@ -105,7 +104,6 @@ public class ServerWeaponComponentData extends Component<ServerWeaponComponent> 
         private UpgradableProperty fireRate;
         private UpgradableProperty fireRateB2;
         private UpgradableProperty speedCoef;
-        private UpgradableProperty wearResistance;
         private UpgradableProperty magazinesCount;
         private UpgradableProperty magAddRoundTime;
         private boolean dirty;
@@ -224,11 +222,6 @@ public class ServerWeaponComponentData extends Component<ServerWeaponComponent> 
 
             initUpgrades(upgrades);
 
-            UpgradableProperty resistance = weaponProperties.property(Constants.Properties.WEAR_RESISTANCE);
-            if (weapon.hasComponent(WeaponDurabilityComponent.class) && resistance != null)
-            {
-                wearResistance = new UpgradableProperty(resistance, upgrades);
-            }
 
 
             if (magazines != null && magazines.size == 0)
@@ -241,21 +234,8 @@ public class ServerWeaponComponentData extends Component<ServerWeaponComponent> 
                 }
             }
 
-            if (disableWear())
-            {
-                stuckIn = null;
-            }
-            else
-            {
-                if (weaponData.getOwner() != null)
-                {
-                    originalOwner = BrainOutServer.Controller.getClients().get(weaponData.getOwner().getOwnerId());
-                    if (originalOwner != null)
-                    {
-                        stuckIn.init(weapon.getID(), originalOwner.getStuckContainer());
-                    }
-                }
-            }
+            // classic: no weapon wear, so no jams
+            stuckIn = null;
 
             if (forceLoad() || (BrainOutServer.Settings.isWeaponAutoLoad() && !loadedFirstTime))
             {
@@ -317,11 +297,6 @@ public class ServerWeaponComponentData extends Component<ServerWeaponComponent> 
             initUpgrades(upgrades.values().toArray());
         }
 
-        private static boolean disableWear()
-        {
-            return BrainOutServer.Controller.isFreePlay() ||
-                BrainOutServer.Controller.isLobby();
-        }
 
         private float getShootTime()
         {
@@ -627,7 +602,7 @@ public class ServerWeaponComponentData extends Component<ServerWeaponComponent> 
             {
                 if (this.stuckIn.get(0) <= 0)
                 {
-                    this.stuckIn.set(generateStuckIn());
+                    this.stuckIn.set(0);
                 }
             }
         }
@@ -665,28 +640,6 @@ public class ServerWeaponComponentData extends Component<ServerWeaponComponent> 
             return state == State.addRound;
         }
 
-        private int generateStuckIn()
-        {
-            WeaponDurabilityComponentData wdcd = weaponData.getComponent(WeaponDurabilityComponentData.class);
-
-            if (wdcd != null)
-            {
-                if (wearResistance != null && wearResistance.asFloat() != 0)
-                {
-
-                    float wear = 1.0f / wearResistance.asFloat();
-
-                    int from = (int) (MathUtils.random(Constants.Weapons.StuckCoefficients.BAD_MIN,
-                            Constants.Weapons.StuckCoefficients.BAD_MAX) / wear),
-                            to = (int) (MathUtils.random(Constants.Weapons.StuckCoefficients.GOOD_MIN,
-                                    Constants.Weapons.StuckCoefficients.GOOD_MAX) / wear);
-
-                    return (int) MathUtils.lerp(from, to, wdcd.getDurabilityNormalized());
-                }
-            }
-
-            return 0;
-        }
 
         public void update(float dt)
         {
@@ -944,8 +897,6 @@ public class ServerWeaponComponentData extends Component<ServerWeaponComponent> 
                                 setRounds(getRounds() - bulletsAmount, getRoundsQuality());
                             }
 
-                            applyWear();
-
                             if (getRounds() == 0)
                             {
                                 playEffect(Constants.Effects.LAST_ROUND_EFFECT);
@@ -983,31 +934,6 @@ public class ServerWeaponComponentData extends Component<ServerWeaponComponent> 
             return weaponData.getOwner().getOwnerId() == originalOwner.getId();
         }
 
-        private void applyWear()
-        {
-            if (disableWear())
-                return;
-
-            WeaponDurabilityComponentData wdcd = weaponData.getComponent(WeaponDurabilityComponentData.class);
-
-            if (wdcd != null)
-            {
-                if (wearResistance != null && wearResistance.asFloat() != 0)
-                {
-                    float wear = 1.0f / wearResistance.asFloat();
-                    wdcd.decreaseDurability(wear);
-
-                    if (isSameOwner())
-                    {
-                        String stat = weaponData.getInstrument().getDurabilityStat();
-                        float value = originalOwner.getStat(stat,
-                                wdcd.getContentComponent().getDurability());
-
-                        originalOwner.setStat(stat, Math.max(value - wear, 0));
-                    }
-                }
-            }
-        }
 
         public Weapon.WeaponProperties getWeaponProperties()
         {
@@ -1085,9 +1011,6 @@ public class ServerWeaponComponentData extends Component<ServerWeaponComponent> 
 
         private void onOwnerChanged(ActiveData newOwner)
         {
-            if (disableWear())
-                return;
-
             if (newOwner != null && originalOwner != null && stuckIn != null)
             {
                 boolean sameOwner = isSameOwner();

@@ -1,5 +1,0 @@
-animation = base:animations/weapon-spas12.json
-class = content.Animation
-id = anim-spas12
-states = []
-timeScale = 1

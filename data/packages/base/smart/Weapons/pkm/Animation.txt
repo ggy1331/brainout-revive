@@ -1,5 +1,0 @@
-animation = base:animations/weapon-pkm.json
-class = content.Animation
-id = anim-pkm
-states = []
-timeScale = 1

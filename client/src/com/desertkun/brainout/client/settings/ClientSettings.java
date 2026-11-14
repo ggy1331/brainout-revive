@@ -236,8 +236,6 @@ public abstract class ClientSettings extends CoreSettings
         new GamePadKeycodeProperty(
                 "aim", "MENU_GAMEPAD_11", -1, gamePadControls, GamePadKeyProperties.Keys.aim, false);
         new GamePadKeycodeProperty(
-                "run", "MENU_GAMEPAD_12", -1, gamePadControls, GamePadKeyProperties.Keys.run, false);
-        new GamePadKeycodeProperty(
                 "crouch", "MENU_GAMEPAD_13", -1, gamePadControls, GamePadKeyProperties.Keys.crouch, false);
         new GamePadKeycodeProperty(
                 "firing-mode", "MENU_GAMEPAD_14", -1, gamePadControls, GamePadKeyProperties.Keys.firingMode, false);
@@ -281,8 +279,6 @@ public abstract class ClientSettings extends CoreSettings
 
         new KeycodeProperty("sit-2", "MENU_CONTROL_SIT", Input.Keys.CONTROL_LEFT, controls,
                 KeyProperties.Keys.sit);
-        new KeycodeProperty("run", "MENU_CONTROL_RUN", Input.Keys.SHIFT_LEFT, controls,
-                KeyProperties.Keys.run);
         new KeycodeProperty("reload", "MENU_CONTROL_RELOAD", Input.Keys.R, controls,
                 KeyProperties.Keys.reload);
         new KeycodeProperty("player-list", "MENU_CONTROL_PLAYER_LIST", Input.Keys.TAB, controls,

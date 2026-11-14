@@ -1,5 +1,0 @@
-animation = base:animations/weapon-ft200m.json
-class = content.Animation
-id = anim-ft200m
-states = []
-timeScale = 1

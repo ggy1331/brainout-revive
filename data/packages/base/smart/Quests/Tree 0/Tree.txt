@@ -1,6 +1,0 @@
-class = content.quest.Tree
-id = quest-tree-0
-
-quests = [
-    quest-daily
-]

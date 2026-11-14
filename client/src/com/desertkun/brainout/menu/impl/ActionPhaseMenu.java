@@ -51,7 +51,6 @@ import com.desertkun.brainout.menu.Menu;
 import com.desertkun.brainout.menu.popups.RichAlertPopup;
 import com.desertkun.brainout.menu.ui.BorderActor;
 import com.desertkun.brainout.menu.ui.InstrumentIcon;
-import com.desertkun.brainout.menu.ui.Minimap;
 import com.desertkun.brainout.menu.ui.Notifications;
 import com.desertkun.brainout.menu.widgets.ProfilingWidget;
 import com.desertkun.brainout.menu.widgets.chat.InGameChatWidget;
@@ -66,7 +65,6 @@ public class ActionPhaseMenu extends Menu implements EventReceiver
     private ScrollPane killPane;
     private Table playerInfo;
     private Runnable escapeOverride;
-    private Minimap minimap;
     private BorderActor instrumentIcon;
     private InstrumentData lastPlayerInstrument;
     private Label weaponInfo;
@@ -92,20 +90,9 @@ public class ActionPhaseMenu extends Menu implements EventReceiver
         return null;
     }
 
-    public boolean isMinimapEnabled()
-    {
-        return BrainOutClient.PackageMgr.getDefine("minimapEnabled", "true").equals("true");
-    }
 
     public void initWidgets()
     {
-        if (isMinimapEnabled() && ClientSettings.IsFBOSupported())
-        {
-            minimap = new Minimap();
-            minimap.setSize(256, 128);
-            minimap.setPosition(16, getHeight() - 144);
-            addActor(minimap);
-        }
 
         playerInfo = new Table();
         playerInfo.align(Align.bottom);
@@ -993,7 +980,6 @@ public class ActionPhaseMenu extends Menu implements EventReceiver
         BrainOut.EventMgr.unsubscribe(Event.ID.selectSlot, this);
         BrainOut.EventMgr.unsubscribe(Event.ID.selectPreviousSlot, this);
 
-        disposeMinimap();
     }
 
     @Override
@@ -1021,13 +1007,6 @@ public class ActionPhaseMenu extends Menu implements EventReceiver
         return super.keyDown(keyCode);
     }
 
-    private void disposeMinimap()
-    {
-        if (minimap != null)
-        {
-            minimap.dispose();
-        }
-    }
 
     @Override
     public boolean lockRender()
@@ -1595,7 +1574,6 @@ public class ActionPhaseMenu extends Menu implements EventReceiver
     @Override
     public void reset()
     {
-        disposeMinimap();
 
         super.reset();
 

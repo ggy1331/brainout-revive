@@ -16,7 +16,6 @@ import com.desertkun.brainout.common.enums.data.*;
 import com.desertkun.brainout.common.msg.*;
 import com.desertkun.brainout.common.msg.client.*;
 import com.desertkun.brainout.common.msg.server.*;
-import com.desertkun.brainout.components.DurabilityComponent;
 import com.desertkun.brainout.components.PlayerOwnerComponent;
 import com.desertkun.brainout.content.*;
 import com.desertkun.brainout.content.active.Item;
@@ -243,7 +242,7 @@ public class PlayerClient extends Client
         currentPingMeasure = 0;
         mapDownloading = false;
 
-        resetSubscriptions(profile);
+        // classic: no progression (unlocks, contracts, weapon skills, levels)
     }
 
     public void setKey(String key)
@@ -1176,12 +1175,6 @@ public class PlayerClient extends Client
                     case purchase:
                     {
                         purchaseContent(content);
-
-                        break;
-                    }
-                    case repair:
-                    {
-                        repairContent(content);
 
                         break;
                     }
@@ -2597,48 +2590,6 @@ public class PlayerClient extends Client
         }
     }
 
-    private void repairContent(Content content)
-    {
-        DurabilityComponent dc = content.getComponentFrom(DurabilityComponent.class);
-
-        if (dc != null)
-        {
-            float durability = dc.getDurability(profile);
-
-            if (dc.isEnoughtToFix(durability))
-            {
-                int amount = profile.getInt(Constants.User.GEARS, 0);
-
-                if (amount > 0)
-                {
-                    resourceEvent(-1, Constants.User.GEARS, "repair", content.getID());
-                    designEvent(1, "gameplay", "repair-content", content.getID());
-
-                    addStat("weapon-repair", 1);
-                    addStat("weapon-action", 1);
-
-                    profile.setInt(Constants.User.GEARS, amount - 1);
-                    dc.setDurability(profile, durability + 1);
-
-                    String rewardId = "purchase-" + Constants.User.GEARS;
-                    float a = BrainOutServer.getInstance().getSettings().getPrice(rewardId);
-
-                    if (a != 0)
-                    {
-                        award(NotifyAward.techScore, a);
-                        notify(NotifyAward.techScore, a, NotifyReason.purchase, NotifyMethod.message, null);
-                    }
-
-                    profile.setDirty();
-
-                    PlayerClient.this.notify(NotifyAward.ownable, 1, NotifyReason.contentRepaired,
-                            NotifyMethod.fix, new ContentND(content));
-
-                    sendUserProfile();
-                }
-            }
-        }
-    }
 
     private void purchaseContent(Content content)
     {
@@ -3144,10 +3095,7 @@ public class PlayerClient extends Client
 
         super.addScore(score, addStat);
 
-        if (profile == null) return;
-
-        if (addStat)
-            addStat(ServerConstants.Online.ProfileFields.SCORE, (int)score);
+        // classic: the match score only, no profile experience
     }
 
     @Override
@@ -3962,302 +3910,11 @@ public class PlayerClient extends Client
 
          */
 
-        resetSubscriptions(profile);
+        // classic: no progression (unlocks, contracts, weapon skills, levels)
     }
 
-    private void resetSubscriptions(ClientProfile profile)
-    {
-        ContentLockTree lockTree = ContentLockTree.getInstance();
 
-        if (lockTree == null)
-            return;
 
-        if (profile == null)
-            return;
-
-        Shop shop = Shop.getInstance();
-
-        if (subscription != null)
-        {
-            subscription.clear();
-        }
-
-        subscription = lockTree.subscribe();
-
-        for (ObjectMap.Entry<String, Float> entry : profile.getStats())
-        {
-            final String id = entry.key;
-            subscription.addPublisher(id, new UnlockSubscription.Publisher()
-            {
-                @Override
-                public float getProperty()
-                {
-                    return profile.getStats().get(id, 0.0f);
-                }
-            });
-        }
-
-        for (ObjectMap.Entry<String, Content> entry : BrainOut.ContentMgr.getItems())
-        {
-            Content content = entry.value;
-
-            if (content instanceof OwnableContent)
-            {
-                OwnableContent ownableContent = ((OwnableContent) content);
-
-                if (lockTree.hasLock(ownableContent))
-                {
-                    if (!profile.hasItem(ownableContent, false))
-                    {
-                        ItemDependencyComponent dep = content.getComponent(ItemDependencyComponent.class);
-                        if (dep != null)
-                        {
-                            if (dep.satisfied(profile))
-                            {
-                                gotOwnable(ownableContent, "dependency", ClientProfile.OnwAction.owned, 1);
-                            }
-                            else
-                            {
-                                for (OwnableContent item : dep.getItems())
-                                {
-                                    if (!item.hasItem(profile))
-                                    {
-                                        subscription.addContentSubscriber(item, content1 ->
-                                        {
-                                            if (dep.satisfied(profile))
-                                            {
-                                                gotOwnable(ownableContent, "dependency", ClientProfile.OnwAction.owned, 1);
-                                                sendUserProfile();
-                                            }
-                                        });
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    if (shop.isFree(ownableContent))
-                    {
-                        if (!profile.hasItem(ownableContent, false) && canSubscribeOn(ownableContent, profile))
-                        {
-                            subscription.addContentSubscriber(ownableContent, profile::itemUnlocked);
-                        }
-                    }
-                    else
-                    {
-                        if (!profile.hasItem(ownableContent, false) && ownableContent.isLocked(profile))
-                        {
-                            subscription.addContentSubscriber(ownableContent, profile::itemUnlocked);
-                        }
-                    }
-                }
-            }
-
-            if (content instanceof Contract)
-            {
-                Contract contract = ((Contract) content);
-                if (contract.getLockItem().hasDiffStarted(profile) && !contract.getLockItem().isUnlocked(profile))
-                {
-                    subscription.addSubscriber(contract.getLockItem().getUnlockFor(),
-                        new UnlockSubscription.Subscriber(0)
-                    {
-                        @Override
-                        public int getTarget()
-                        {
-                            return contract.getLockItem().getUnlockDiffValue(profile, 0) +
-                                contract.getLockItem().getParam();
-                        }
-
-                        @Override
-                        public void complete()
-                        {
-                            // contract has been completed
-
-                            PlayerClient.this.notify(NotifyAward.ownable, 1, NotifyReason.gotOwnable,
-                                NotifyMethod.message, new ContentND(contract));
-
-                            ContractGroupQueue contracts = ContractGroupQueue.Get();
-
-                            ContractGroup group = contract.getGroup();
-                            if (group.isComplete(getProfile()))
-                            {
-                                int idx = contracts.getQueue().indexOf(group, true);
-                                if (idx < contracts.getQueue().size - 1)
-                                {
-                                    ContractGroup nextGroup = contracts.getQueue().get(idx + 1);
-                                    nextGroup.startFirstGroup(profile);
-                                }
-                            }
-                            else
-                            {
-                                int idx = group.getTasks().indexOf(contract, true);
-                                if (idx < group.getTasks().size - 1)
-                                {
-                                    Contract nextContract = group.getTasks().get(idx + 1);
-                                    nextContract.getLockItem().startDiff(profile);
-                                }
-                            }
-
-                            profile.setDirty();
-
-                            BrainOutServer.PostRunnable(() -> resetSubscriptions(profile));
-                        }
-                    });
-                }
-            }
-
-            if (content instanceof CustomAnimationSlotItem)
-            {
-                ContentProgressComponent cpc = content.getComponent(ContentProgressComponent.class);
-
-                if (cpc != null)
-                {
-                    float v = profile.getStats().get(cpc.getStat(), 0.0f);
-
-                    if (v < cpc.getValue())
-                    {
-                        subscription.addSubscriber(cpc.getStat(), new UnlockSubscription.Subscriber(cpc.getValue())
-                        {
-                            @Override
-                            public void complete()
-                            {
-                                ServerStoreItemComponent ssi = content.getComponentFrom(ServerStoreItemComponent.class);
-
-                                if (ssi != null)
-                                {
-                                    ssi.purchased(PlayerClient.this);
-                                }
-                            }
-                        });
-                    }
-                }
-            }
-
-            if (content instanceof Weapon)
-            {
-                Weapon weapon = ((Weapon) content);
-                final String weaponId = weapon.getID();
-                String skillStat = weapon.getSkillStat();
-                float skillLevel = profile.getStats().get(skillStat, 0.0f);
-
-                int level = 1;
-
-                for (Weapon.Skill skill : weapon.getSkills())
-                {
-                    final int nextLevel = level;
-
-                    if (skillLevel < level)
-                    {
-                        subscription.addSubscriber(weapon.getKillsStat(), new UnlockSubscription.Subscriber(skill.getKills())
-                        {
-                            @Override
-                            public void complete()
-                            {
-                                Weapon w = BrainOutServer.ContentMgr.get(weaponId, Weapon.class);
-                                if (w == null)
-                                    return;
-
-                                designEvent(1, "weapon-skills", w.getID(), "level-" + nextLevel);
-
-                                if (w.getDefaultSkin() != null)
-                                {
-                                    PlayerClient.this.notify(NotifyAward.weaponSkills,
-                                            nextLevel, NotifyReason.newSkillLevel,
-                                            NotifyMethod.message, new SkillsND(w.getDefaultSkin().getID()));
-
-                                    profile.addBadge(w.getID());
-                                }
-
-                                profile.setStatTo(skillStat, nextLevel, true);
-                            }
-                        });
-                    }
-
-                    level += 1;
-                }
-            }
-        }
-
-        subscribeLevel(Constants.User.LEVEL, ServerConstants.Online.ProfileFields.SCORE);
-        subscribeLevel(Constants.User.TECH_LEVEL, ServerConstants.Online.ProfileFields.TECH_SCORE);
-    }
-
-    private boolean canSubscribeOn(OwnableContent ownableContent, ClientProfile profile)
-    {
-        ContentLockTree.LockItem lockItem = ownableContent.getLockItem();
-
-        if (lockItem == null)
-            return false;
-
-        return !lockItem.hasDiff() || lockItem.hasDiffStarted(profile);
-    }
-
-    private void subscribeLevel(String kind, String scoreField)
-    {
-        Levels levels = BrainOutServer.Controller.getLevels(kind);
-
-        int playerLevel = getLevel(kind, 1);
-
-        for (Levels.Level level : levels.getLevels())
-        {
-            if (playerLevel <= level.number && level.hasNextLevel())
-            {
-                subscription.addSubscriber(scoreField,
-                new UnlockSubscription.Subscriber(level.score)
-                {
-                    @Override
-                    public void complete()
-                    {
-                        final Levels.Level next = level.getNextLevel();
-
-                        if (next != null)
-                        {
-                            designEvent(1, "level-complete", kind, "level-" + next.number);
-
-                            if (next.number % 5 == 0)
-                            {
-                                progressionEvent(1, "Complete", "level", kind, "level-" + next.number);
-                            }
-
-                            if (level.skillpoints > 0)
-                            {
-                                resourceEvent(level.skillpoints, Constants.User.SKILLPOINTS,
-                                    "new-level", kind);
-                                profile.addStat(Constants.User.SKILLPOINTS, level.skillpoints, true);
-                            }
-                            if (level.gears > 0)
-                            {
-                                resourceEvent(level.gears, Constants.User.GEARS,
-                                    "new-level", kind);
-                                profile.addStat(Constants.User.GEARS, level.gears, true);
-                            }
-
-                            profile.setStatTo(kind, next.number, true);
-
-                            PlayerClient.this.notify(NotifyAward.level, next.number, NotifyReason.levelUp,
-                                NotifyMethod.message, new LevelND(kind), true);
-
-                            if (next.skillpoints > 0)
-                            {
-                                PlayerClient.this.notify(NotifyAward.skillpoints,
-                                        next.skillpoints, NotifyReason.skillPointsEarned,
-                                        NotifyMethod.message, null);
-                            }
-
-                            if (next.gears > 0)
-                            {
-                                PlayerClient.this.notify(NotifyAward.gears,
-                                        next.gears, NotifyReason.gearsEarned,
-                                        NotifyMethod.message, null);
-                            }
-
-                            profile.setDirty(true);
-                        }
-                    }
-                });
-            }
-        }
-    }
 
     public LoginService.AccessToken getAccessToken()
     {

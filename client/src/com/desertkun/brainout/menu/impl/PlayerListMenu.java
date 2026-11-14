@@ -188,7 +188,6 @@ public class PlayerListMenu extends Menu implements EventReceiver
     {
         final int columntSize = 80;
         final int padleft = 8;
-        float levelScale = 0.25f;
 
         Table data = new Table();
         data.align(Align.top);
@@ -222,8 +221,6 @@ public class PlayerListMenu extends Menu implements EventReceiver
         titleBorder.getCell().expandX().fillX();
         data.add(titleBorder).expandX().fillX().row();
 
-        Levels levels = BrainOutClient.ClientController.getLevels(Constants.User.LEVEL);
-
         for (RemoteClient remoteClient: clients)
         {
             Color color = CC.getColorOf(remoteClient);
@@ -254,22 +251,7 @@ public class PlayerListMenu extends Menu implements EventReceiver
                 item.add(def).size(40, 40).padLeft(-2);
             }
 
-            Levels.Level level = levels.getLevel(remoteClient.getLevel());
-
-            Label levelText = new Label(level.toString(), BrainOutClient.Skin, "player-list");
-            levelText.setColor(color);
-            levelText.setAlignment(Align.left);
-
-            item.add(levelText).padLeft(4);
-
-            TextureRegion levelImage = BrainOutClient.getRegion(level.icon);
-
-            if (levelImage != null)
-            {
-                Image image = new Image(levelImage);
-                item.add(image).size(levelImage.getRegionWidth() * levelScale,
-                        levelImage.getRegionHeight() * levelScale).padLeft(4);
-            }
+            // classic: no ranks
 
             String showIds = Gdx.input.isButtonPressed(Input.Buttons.RIGHT) ?
                     ("[" + remoteClient.getId() + "] ") : "";

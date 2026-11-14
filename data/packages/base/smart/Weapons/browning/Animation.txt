@@ -1,5 +1,0 @@
-animation = base:animations/weapon-browning.json
-class = content.Animation
-id = anim-browning
-states = []
-timeScale = 1

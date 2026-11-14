@@ -1,5 +1,0 @@
-animation = base:animations/weapon-tul1.json
-class = content.Animation
-id = anim-tul1
-states = []
-timeScale = 1

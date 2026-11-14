@@ -1,5 +1,0 @@
-animation = base:animations/weapon-crossbow.json
-class = content.Animation
-id = anim-crossbow
-states = []
-timeScale = 1

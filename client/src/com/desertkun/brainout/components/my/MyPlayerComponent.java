@@ -56,7 +56,7 @@ public class MyPlayerComponent extends PlayerControllerComponentData
     private String currentMode, previousMode;
     private CenterSprite hitSprite;
 
-    private boolean sitFlag, runFlag, squatFlag;
+    private boolean sitFlag, squatFlag;
     private CenterSprite hitSpriteBody;
     private CenterSprite hitSpriteHead;
     private boolean controller;
@@ -262,14 +262,7 @@ public class MyPlayerComponent extends PlayerControllerComponentData
                     {
                         squatFlag = false;
 
-                        if (state == Player.State.run && runFlag)
-                        {
-                            setPositionMode(PositionMode.crouch);
-                        }
-                        else
-                        {
-                            setPositionMode(PositionMode.sit);
-                        }
+                        setPositionMode(PositionMode.sit);
 
                         sitFlag = true;
 
@@ -302,41 +295,7 @@ public class MyPlayerComponent extends PlayerControllerComponentData
                         return true;
                     }
 
-                    case beginRun:
-                    {
-                        squatFlag = false;
 
-                        if (state == Player.State.sit)
-                        {
-                            setPositionMode(PositionMode.crouch);
-                        }
-                        else
-                        {
-                            setRun(true);
-                        }
-
-                        runFlag = true;
-
-                        return true;
-                    }
-
-                    case endRun:
-                    {
-                        squatFlag = false;
-
-                        if (state == Player.State.crawl && sitFlag)
-                        {
-                            setPositionMode(PositionMode.sit);
-                        }
-                        else
-                        {
-                            setRun(false);
-                        }
-
-                        runFlag = false;
-
-                        return true;
-                    }
 
                     case switchZoom:
                     {

@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = preacher
-id = skin-player-preacher
-name = ITEM_PLAYER_SKIN_PREACHER

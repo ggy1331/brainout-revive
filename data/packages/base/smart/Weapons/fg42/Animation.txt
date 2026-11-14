@@ -1,5 +1,0 @@
-animation = base:animations/weapon-fg42.json
-class = content.Animation
-id = anim-fg42
-states = []
-timeScale = 1

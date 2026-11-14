@@ -129,13 +129,6 @@ public class KeyboardController extends GameController
 
                     return true;
                 }
-                case run:
-                {
-                    sendEvent(GameControllerEvent.obtain(GameControllerEvent.Action.beginRun));
-                    updateMoves();
-
-                    return true;
-                }
                 case chat:
                 {
                     sendDelayedEvent(GameControllerEvent.obtain(GameControllerEvent.Action.openChat));
@@ -350,13 +343,6 @@ public class KeyboardController extends GameController
                 case voiceChat:
                 {
                     sendEvent(GameControllerEvent.obtain(GameControllerEvent.Action.voiceChatEnd));
-
-                    return true;
-                }
-                case run:
-                {
-                    sendEvent(GameControllerEvent.obtain(GameControllerEvent.Action.endRun));
-                    updateMoves();
 
                     return true;
                 }

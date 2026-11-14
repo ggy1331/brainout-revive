@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = coor
-id = skin-player-coor
-name = ITEM_PLAYER_SKIN_COOR

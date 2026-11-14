@@ -718,9 +718,6 @@ public class BotControllerComponentData extends ServerPlayerControllerComponentD
                     moveDirectionY = Math.signum(followPath.last().y - playerData.getY());
                 }
 
-                boolean canRun = followTarget != null &&
-                    Vector2.dst2(followTarget.getX(), followTarget.getY(),
-                    playerData.getX(), playerData.getY()) > 6f * 6f;
 
                 if (Math.abs(diffX) < 4 && diffY < -4)
                 {
@@ -729,14 +726,8 @@ public class BotControllerComponentData extends ServerPlayerControllerComponentD
                 }
                 else
                 {
-                    if (canRun)
-                    {
-                        setState(Player.State.run);
-                    }
-                    else
-                    {
-                        setState(Player.State.normal);
-                    }
+                    // classic: no sprint, bots move at the normal speed
+                    setState(Player.State.normal);
                 }
 
                 setMoveDirection(moveDirectionX, moveDirectionY);

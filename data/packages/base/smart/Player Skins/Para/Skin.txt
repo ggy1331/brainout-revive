@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = para
-id = skin-player-para
-name = ITEM_PLAYER_SKIN_PARA

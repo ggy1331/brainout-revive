@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = foster
-id = skin-player-foster
-name = ITEM_PLAYER_SKIN_FOSTER

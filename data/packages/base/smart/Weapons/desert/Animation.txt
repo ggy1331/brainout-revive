@@ -1,5 +1,0 @@
-animation = base:animations/weapon-desert.json
-class = content.Animation
-id = anim-desert
-states = []
-timeScale = 1

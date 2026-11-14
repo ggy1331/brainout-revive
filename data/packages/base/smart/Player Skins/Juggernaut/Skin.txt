@@ -1,5 +1,0 @@
-class = content.PlayerSkin
-components = []
-data = juggernaut
-id = skin-player-juggernaut
-name = ITEM_PLAYER_SKIN_JUGGERNAUT

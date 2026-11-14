@@ -1,5 +1,0 @@
-animation = base:animations/weapon-m82.json
-class = content.Animation
-id = anim-m82
-states = []
-timeScale = 1

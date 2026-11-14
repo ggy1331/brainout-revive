@@ -1,5 +1,0 @@
-animation = base:animations/weapon-hksl8.json
-class = content.Animation
-id = anim-hksl8
-states = []
-timeScale = 1

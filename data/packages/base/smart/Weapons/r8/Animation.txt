@@ -1,5 +1,0 @@
-animation = base:animations/weapon-r8.json
-class = content.Animation
-id = anim-r8
-states = []
-timeScale = 1

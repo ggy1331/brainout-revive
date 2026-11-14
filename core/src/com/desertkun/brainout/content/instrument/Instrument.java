@@ -198,10 +198,6 @@ public class Instrument extends ConsumableContent
         return ContentLockTree.GetComplexValue("skills-with", getID());
     }
 
-    public String getDurabilityStat()
-    {
-        return ContentLockTree.GetComplexValue("durability-of", getID());
-    }
 
     public String getShotsStat()
     {

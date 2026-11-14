@@ -5,7 +5,6 @@ import com.badlogic.gdx.utils.Json;
 import com.badlogic.gdx.utils.JsonValue;
 import com.desertkun.brainout.BrainOut;
 import com.desertkun.brainout.Constants;
-import com.desertkun.brainout.components.WeaponDurabilityComponent;
 import com.desertkun.brainout.content.bullet.Bullet;
 import com.desertkun.brainout.content.upgrades.UpgradableProperty;
 import com.desertkun.brainout.data.instrument.WeaponData;
@@ -409,13 +408,6 @@ public class Weapon extends Instrument
     {
         super.initProperties();
 
-        WeaponDurabilityComponent wdc = getComponent(WeaponDurabilityComponent.class);
-
-        if (wdc != null)
-        {
-            getPrimaryProperties().
-                addProperty(new UpgradableProperty(Constants.Properties.WEAR_RESISTANCE, wdc.getWear()));
-        }
     }
 
     @Override

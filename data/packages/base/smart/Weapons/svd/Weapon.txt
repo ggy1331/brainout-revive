@@ -48,11 +48,6 @@ components = [
         tag = client
     }
     {
-        class = content.components.WeaponDurabilityComponent
-        durability = 5
-        wear = 278
-    }
-    {
         animation = anim-svd
         class = content.components.WeaponAnimationComponent
         skin = weapon-default

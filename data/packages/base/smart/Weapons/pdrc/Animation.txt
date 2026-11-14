@@ -1,5 +1,0 @@
-animation = base:animations/weapon-pdrc.json
-class = content.Animation
-id = anim-pdrc
-states = []
-timeScale = 1
