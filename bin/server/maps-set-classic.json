@@ -1,0 +1,49 @@
+{
+	"rotary": "random",
+	"class": "source.MapSetSource",
+	"maps": {
+		"hospital": {
+			"packages": [
+				"map_factory",
+				"map_forest",
+				"map_hospital"
+			],
+			"map": "maps/hospital.map",
+			"defines": {
+				"coredestructable": "yes"
+			}
+		},
+		"mall": {
+			"packages": [
+				"map_factory",
+				"map_siber",
+				"map_forest",
+				"map_bridge",
+				"map_station"
+			],
+			"map": "maps/mall.map"
+		}
+	},
+	"modes": {
+		"deathmatch": {
+			"mode": "deathmatch",
+			"teams": [
+				"team-dm"
+			],
+			"settings": {
+				"tickets": 20,
+				"ticketsForNewPlayer": 15
+			}
+		}
+	},
+	"sets": [
+		{
+			"map": "hospital",
+			"mode": "deathmatch"
+		},
+		{
+			"map": "mall",
+			"mode": "deathmatch"
+		}
+	]
+}
