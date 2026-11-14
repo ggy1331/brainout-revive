@@ -82,7 +82,6 @@ id = weapon-ak74
 instrumentTags = primary, ak
 primary = {
     accuracy = 35
-    aimDistance = 30
     allowedBullets = bullet-5.45x39
     clipSize = 30
     magazineManagement = 2

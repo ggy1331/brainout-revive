@@ -83,7 +83,6 @@ id = weapon-m4a1
 instrumentTags = primary, m
 primary = {
     accuracy = 35
-    aimDistance = 30
     allowedBullets = bullet-5.56x45
     clipSize = 30
     magazineManagement = 2

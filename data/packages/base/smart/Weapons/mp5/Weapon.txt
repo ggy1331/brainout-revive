@@ -77,7 +77,6 @@ id = weapon-mp5
 instrumentTags = primary, short
 primary = {
     accuracy = 35
-    aimDistance = 30
     allowedBullets = bullet-9mmx19
     clipSize = 30
     magazineManagement = 2

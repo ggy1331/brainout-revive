@@ -105,7 +105,6 @@ id = weapon-toz34
 instrumentTags = primary
 primary = {
     accuracy = 50
-    aimDistance = 30
     allowedBullets = bullet-12-slug
     clipSize = 2
     damage = 110

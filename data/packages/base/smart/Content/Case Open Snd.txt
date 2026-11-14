@@ -1,4 +1,0 @@
-class = content.Sound
-id = case-open-snd
-sound = base:sounds/case-open.mp3
-tag = client

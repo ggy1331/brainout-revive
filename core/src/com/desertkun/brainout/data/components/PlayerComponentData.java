@@ -828,8 +828,21 @@ public class PlayerComponentData extends Component<PlayerComponent> implements
         return animation.getSkeleton().getFlipX();
     }
 
+    /** classic: aiming is only for a weapon with an aim distance (the SVD with its fixed scope) */
+    public static boolean canAimWith(com.desertkun.brainout.data.instrument.InstrumentData instrument)
+    {
+        return instrument instanceof com.desertkun.brainout.data.instrument.WeaponData &&
+            ((com.desertkun.brainout.data.instrument.WeaponData) instrument).getWeapon()
+                .getPrimaryProperties().getAimDist() > 0;
+    }
+
     public void setAim(boolean aim)
     {
+        if (aim && !canAimWith(playerData.getCurrentInstrument()))
+        {
+            aim = false;
+        }
+
         if (topAnimationState == InstrumentAnimationStates.State.reload ||
             topAnimationState == InstrumentAnimationStates.State.fetch ||
             topAnimationState == InstrumentAnimationStates.State.addRound ||

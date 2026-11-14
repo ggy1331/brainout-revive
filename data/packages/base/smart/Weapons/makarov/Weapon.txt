@@ -57,7 +57,6 @@ id = weapon-makarov
 instrumentTags = secondary
 primary = {
     accuracy = 50
-    aimDistance = 20
     allowedBullets = bullet-9mmx18
     clipSize = 7
     magazineManagement = 2

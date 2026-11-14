@@ -1,5 +1,9 @@
 """BRAIN / OUT classic: cut the original base.zip down to the classic set (GGY, 2026-11-14).
 
+Note: after deleting files from data/packages/base run make_data from a clean data/tmp/<client|server>/base
+(make_data copies the package there without removing stale files and repacks a texture atlas only
+when a picture is newer than it, so deleted models and textures would stay in the package).
+
 Run after scripts/make_data.py client|server, for the client and the server package:
     python classic/classic_package.py bin/client/packages/base.zip
     python classic/classic_package.py bin/server/packages/base.zip
@@ -28,6 +32,7 @@ KEEP = {
     # player skins
     "sl-skin-green", "sl-skin-blue",
 }
+MARKER = "classic.txt"   # inside a processed package
 # "nothing in this slot" items stay as they are
 NONE_ITEMS = ("-none",)
 
@@ -67,7 +72,12 @@ def cut(content):
 
 def main(path):
     original = path + ".orig"
-    if not os.path.exists(original):
+    # a package without the marker is a fresh make_data build: it becomes the new original
+    with zipfile.ZipFile(path) as z:
+        processed = MARKER in z.namelist()
+    if not processed or not os.path.exists(original):
+        if processed:
+            raise SystemExit(path + " is already processed and there is no .orig: run make_data again")
         shutil.copyfile(path, original)
     tmp = path + ".tmp"
     with zipfile.ZipFile(original) as src, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
@@ -85,6 +95,7 @@ def main(path):
             dst.writestr(info, data)
         if hashes is not None:
             dst.writestr("__H", json.dumps(hashes, separators=(",", ":")))
+        dst.writestr(MARKER, "processed by classic/classic_package.py\n")
     os.replace(tmp, path)
     missing = KEEP - set(kept)
     print("%s: kept %d, hidden %d%s" % (path, len(kept), hidden,

@@ -78,7 +78,6 @@ id = weapon-akm
 instrumentTags = primary, ak
 primary = {
     accuracy = 30
-    aimDistance = 30
     allowedBullets = bullet-7.62x39
     clipSize = 30
     magazineManagement = 2

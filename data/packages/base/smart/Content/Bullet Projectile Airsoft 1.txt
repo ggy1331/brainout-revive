@@ -1,8 +1,0 @@
-@if = "$tracers != disabled"
-@then = {
-    alphaBefore = 0.15
-    class = content.effect.ProjectileEffect
-    projectile = airsoft-bullet
-    tag = client
-}
-id = bullet-projectile-airsoft-1

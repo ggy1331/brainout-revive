@@ -684,7 +684,8 @@ public class MyPlayerComponent extends PlayerControllerComponentData
 
             float h = (Math.min(BrainOutClient.getWidth(), BrainOutClient.getHeight()) / Constants.Graphics.RES_SIZE) * 0.4f;
 
-            pointPos.clamp(0, maxAimDist + h);
+            // classic: without an aim distance the mark stays inside the inner circle (no aiming)
+            pointPos.clamp(0, maxAimDist > 0 ? maxAimDist + h : h * 0.99f);
         }
         else
         {
