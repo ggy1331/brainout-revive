@@ -56,7 +56,33 @@ public class DesktopLauncher
             cfg.setTitle(environment.getAppName());
         }
 
-        if (settings.getFullscreen().getValue())
+        // revive: "fullscreen" = borderless window over the whole monitor. Exclusive fullscreen
+        // switched the monitor video mode and got auto-minimized by Windows on Alt+Tab.
+        // Old behaviour: env BRAINOUT_EXCLUSIVE_FULLSCREEN=1
+        boolean exclusiveFullscreen = System.getenv("BRAINOUT_EXCLUSIVE_FULLSCREEN") != null;
+
+        if (settings.getFullscreen().getValue() && !exclusiveFullscreen)
+        {
+            Graphics.DisplayMode desktopMode = Lwjgl3ApplicationConfiguration.getDisplayMode();
+
+            // A borderless OpenGL window exactly the size of the monitor is promoted by Windows / the GPU
+            // driver to direct "fullscreen" presentation that bypasses the desktop compositor: OBS display
+            // capture and screenshots get a black frame. One extra pixel of height (off screen, invisible)
+            // keeps it a normal composited window. -1 would show the taskbar on top.
+            // env BRAINOUT_WINDOW_HEIGHT_DELTA overrides it (0 = exactly the monitor size).
+            int heightDelta = 1;
+            try
+            {
+                String d = System.getenv("BRAINOUT_WINDOW_HEIGHT_DELTA");
+                if (d != null) heightDelta = Integer.parseInt(d.trim());
+            }
+            catch (NumberFormatException ignored) {}
+
+            cfg.setDecorated(false);
+            cfg.setWindowedMode(desktopMode.width, desktopMode.height + heightDelta);
+            cfg.setWindowPosition(0, 0);
+        }
+        else if (settings.getFullscreen().getValue())
         {
             ScreenResolutionProperty dm = settings.getDisplayMode();
             Graphics.DisplayMode selected = null;
@@ -110,6 +136,9 @@ public class DesktopLauncher
         cfg.addIcon("icons/icon-32.png", Files.FileType.Internal);
         cfg.addIcon("icons/icon-16.png", Files.FileType.Internal);
          */
+
+        // revive: never minimize the window just because it lost focus
+        cfg.setAutoIconify(false);
 
         cfg.useVsync(settings.getvSync().getValue());
         cfg.setAudioConfig(64, 512, 9);
